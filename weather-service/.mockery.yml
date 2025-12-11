@@ -1,0 +1,29 @@
+all: false
+dir: "{{.InterfaceDir}}/mocks"
+filename: mock_{{.InterfaceName}}.go
+force-file-write: true
+formatter: goimports
+log-level: info
+structname: "{{.Mock}}{{.InterfaceName}}"
+pkgname: "mocks"
+recursive: false
+template: testify
+packages:
+  github.com/rtsarkov/go-wether-service/internal/weather/city/service:
+    config:
+      all: true
+  github.com/rtsarkov/go-wether-service/internal/city/service:
+    config:
+      all: true
+    interfaces:
+      CityService:
+  github.com/rtsarkov/go-wether-service/internal/city/repository:
+    config:
+      all: true
+    interfaces:
+      Repository:
+  github.com/rtsarkov/go-wether-service/internal/city/cache:
+    config:
+      all: true
+    interfaces:
+      Cache:

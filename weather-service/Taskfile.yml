@@ -1,0 +1,16 @@
+version: "3"
+
+tasks:
+  start:
+    desc: Start the service
+    cmds:
+      - docker-compose up -d
+      - go run ./cmd/service/main.go
+  migrate_up:
+    desc: Migrate the database
+    cmds:
+      - goose up
+  migrate_down:
+    desc: Migrate the database
+    cmds:
+      - goose down
